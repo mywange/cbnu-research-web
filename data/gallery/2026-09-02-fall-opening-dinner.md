@@ -3,8 +3,8 @@ id: 2
 title: "2026 Fall Semester Opening Gathering & Dinner"
 date: "2026.09"
 category: "Gathering"
-thumbnail: "../images/gallery/2026 Fall Semester Opening Gathering & Dinner.jpg"
-image: "../images/gallery/2026 Fall Semester Opening Gathering & Dinner.jpg"
+thumbnail: "../images/gallery/2026-fall-opening-dinner.jpg"
+image: "../images/gallery/2026-fall-opening-dinner.jpg"
 description: "2026 Fall Semester DxH Research Group Opening Gathering & Dinner."
 ---
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - CBNU DxH Research Group</title>
     <meta name="description" content="Photos, events, and lab moments of CBNU DxH Research Group.">
-    <link rel="stylesheet" href="../styles.css?v=20260903v2">
+    <link rel="stylesheet" href="../styles.css?v=20261113v1">
     <!-- Google Material Symbols -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
     <style>
@@ -37,6 +37,24 @@
             aspect-ratio: 4 / 3;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        /* gallery-item is a <button> for keyboard access: reset native button styles */
+        button.gallery-item {
+            display: block;
+            width: 100%;
+            padding: 0;
+            font: inherit;
+            text-align: left;
+            color: inherit;
+        }
+        .gallery-item:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+        .gallery-img-wrapper,
+        .gallery-item-overlay,
+        .gallery-item-caption {
+            display: block;
         }
         .gallery-item:hover {
             transform: translateY(-6px);
@@ -242,9 +260,9 @@
     </main>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <div class="lightbox-content">
+            <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
             <img id="lightboxImg" src="" alt="Full preview">
             <div class="lightbox-caption">
                 <h4 id="lightboxTitle"></h4>
@@ -256,71 +274,10 @@
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <script src="../components.js?v=20260903v2"></script>
-    <script src="../script.js?v=20260903v2"></script>
-    <script src="../js/data-loader.js?v=20260903v2"></script>
-    <script>
-        function resolveImgPath(raw) {
-            if (!raw) return '';
-            return '../' + raw.replace(/^(\.\.\/|\.\/)/, '');
-        }
-
-        function renderGallery() {
-            const container = document.getElementById('gallery-grid-container');
-            if (!container) return;
-            if (typeof galleryData !== 'undefined' && galleryData.length > 0 && galleryData.some(g => g.thumbnail || g.image)) {
-                const valid = galleryData.filter(g => g.thumbnail || g.image);
-                container.innerHTML = valid.map((g, idx) => {
-                    const imgSrc = resolveImgPath(g.thumbnail || g.image);
-                    return `
-                    <div class="gallery-item" onclick="openLightbox(${idx})">
-                        ${g.date ? `<div class="gallery-item-date-badge">${g.date}</div>` : ''}
-                        <div class="gallery-img-wrapper">
-                            <img src="${imgSrc}" alt="${g.title || 'Gallery photo'}" loading="lazy">
-                        </div>
-                        <div class="gallery-item-overlay">
-                            <h3 class="gallery-item-caption">${g.title || 'Lab Photo'}</h3>
-                        </div>
-                    </div>
-                `}).join('');
-            } else {
-                container.innerHTML = `
-                    <div class="gallery-empty-state-box">
-                        <span class="material-symbols-outlined">photo_library</span>
-                        <h3>No Photos Yet</h3>
-                        <p>New research group photos and activity moments will be updated here soon.</p>
-                    </div>
-                `;
-            }
-        }
-
-        function openLightbox(index) {
-            const valid = (typeof galleryData !== 'undefined' ? galleryData : []).filter(g => g.thumbnail || g.image);
-            const item = valid[index];
-            if (!item) return;
-
-            const fullImgSrc = resolveImgPath(item.image || item.thumbnail);
-            document.getElementById('lightboxImg').src = fullImgSrc;
-            document.getElementById('lightboxTitle').textContent = item.title || 'Lab Photo';
-            document.getElementById('lightboxDesc').textContent = item.description || item.date || '';
-            document.getElementById('lightboxModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('lightboxModal');
-            if (modal) modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        window.addEventListener('dataLoaded', renderGallery);
-        if (typeof galleryData !== 'undefined' && galleryData.length > 0) {
-            renderGallery();
-        }
-    </script>
+    <script src="../components.js?v=20261113v1"></script>
+    <script src="../script.js?v=20261113v1"></script>
+    <script src="../js/utils.js?v=20261113v1"></script>
+    <script src="../js/data-loader.js?v=20261113v1"></script>
+    <script src="../js/gallery.js?v=20261113v1"></script>
 </body>
 </html>

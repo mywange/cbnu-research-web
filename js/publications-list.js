@@ -6,14 +6,6 @@ let currentCategory = 'all';
 let currentLab = 'all';
 let currentSearchQuery = '';
 
-function formatAuthors(authorsStr) {
-    if (!authorsStr) return '';
-    const targetMembersPattern = /\b(David Y\. Kang|Bogoan [Kk]im|Hojin Kim|Changu Lee|Seungjun Park|Sujin Yoon|Minhyeok Kim|Dong Hyeon Lee|Dayun Jeong|Siwang Seo|Dong Wook Lee)\b(\*|†)?/g;
-    return authorsStr.replace(targetMembersPattern, (match, name, mark) => {
-        return `<strong>${name}${mark || ''}</strong>`;
-    });
-}
-
 function renderLinkButtons(links) {
     if (!links || Object.keys(links).length === 0) return '';
 
@@ -33,7 +25,7 @@ function renderLinkButtons(links) {
     buttonConfigs.forEach(cfg => {
         if (links[cfg.key]) {
             html += `
-                <a href="${links[cfg.key]}" target="_blank" rel="noopener noreferrer" class="pub-btn ${cfg.class}">
+                <a href="${safeUrl(links[cfg.key])}" target="_blank" rel="noopener noreferrer" class="pub-btn ${cfg.class}">
                     <span class="material-symbols-outlined pub-btn-icon">${cfg.icon}</span>
                     <span>${cfg.label}</span>
                 </a>
@@ -81,13 +73,17 @@ function renderPublications() {
     const countContainer = document.getElementById('pub-count-display');
     if (!container) return;
 
-    if (!publicationsData || publicationsData.length === 0) {
+    if (window.dataLoadFailed.publications || publicationsData.length === 0) {
+        const message = window.dataLoadFailed.publications
+            ? 'Could not load publications. Please try again later.'
+            : 'No publications registered yet.';
         container.innerHTML = `
             <div class="pub-empty-state">
                 <span class="material-symbols-outlined" style="font-size: 48px; color: #9aa0a6;">library_books</span>
-                <p>Loading publications...</p>
+                <p>${message}</p>
             </div>
         `;
+        if (countContainer) countContainer.textContent = '';
         return;
     }
 
@@ -127,7 +123,7 @@ function renderPublications() {
             <div class="pub-empty-state">
                 <span class="material-symbols-outlined" style="font-size: 48px; color: #9aa0a6;">search_off</span>
                 <p>No publications found matching the selected criteria.</p>
-                <button class="btn btn-secondary" onclick="resetPubFilters()" style="margin-top: 12px;">Reset Filters</button>
+                <button type="button" class="btn btn-secondary pub-reset-btn" style="margin-top: 12px;">Reset Filters</button>
             </div>
         `;
         return;
@@ -153,9 +149,9 @@ function renderPublications() {
     sortedYears.forEach(year => {
         const itemsInYear = yearsMap.get(year);
         html += `
-            <section class="pub-year-section" id="pub-year-${year}">
+            <section class="pub-year-section" id="pub-year-${escapeHTML(year)}">
                 <div class="pub-year-header">
-                    <h2 class="pub-year-heading">${year}</h2>
+                    <h2 class="pub-year-heading">${escapeHTML(year)}</h2>
                     <span class="pub-year-count">${itemsInYear.length} Paper${itemsInYear.length === 1 ? '' : 's'}</span>
                 </div>
                 <div class="pub-list-group">
@@ -168,18 +164,18 @@ function renderPublications() {
                 ? 'badge-joint'
                 : (labUpper.includes('HAI') || labUpper.includes('HCI') ? 'badge-hci' : (labUpper.includes('DM') ? 'badge-dm' : 'badge-joint'));
 
-            const awardBadge = item.award ? `<span class="pub-badge award-badge">🏅 ${item.award}</span>` : '';
-            const rankBadge = item.rank ? `<span class="pub-badge rank-badge">⭐ ${item.rank}</span>` : '';
-            const labBadge = labName ? `<span class="pub-badge ${labClass}">${labName}</span>` : '';
+            const awardBadge = item.award ? `<span class="pub-badge award-badge">🏅 ${escapeHTML(item.award)}</span>` : '';
+            const rankBadge = item.rank ? `<span class="pub-badge rank-badge">⭐ ${escapeHTML(item.rank)}</span>` : '';
+            const labBadge = labName ? `<span class="pub-badge ${labClass}">${escapeHTML(labName)}</span>` : '';
             
             const isDomestic = String(item.scope || '').toLowerCase() === 'domestic' || String(item.category || '').toLowerCase() === 'domestic';
             const scopeBadge = isDomestic ? `<span class="pub-badge badge-domestic">Domestic</span>` : '';
 
             html += `
-                <article class="pub-entry" data-category="${item.category}" data-scope="${item.scope}" data-lab="${item.lab}">
+                <article class="pub-entry" data-category="${escapeHTML(item.category)}" data-scope="${escapeHTML(item.scope)}" data-lab="${escapeHTML(item.lab)}">
                     <div class="pub-body">
                         <div class="pub-header-line">
-                            <h3 class="pub-title">${item.title}</h3>
+                            <h3 class="pub-title">${escapeHTML(item.title)}</h3>
                         </div>
                         <div class="pub-badges-wrap">
                             ${awardBadge}
@@ -188,7 +184,7 @@ function renderPublications() {
                             ${scopeBadge}
                         </div>
                         <p class="pub-authors">${formatAuthors(item.authors)}</p>
-                        <p class="pub-venue">${item.venue}</p>
+                        <p class="pub-venue">${escapeHTML(item.venue)}</p>
                         ${renderLinkButtons(item.links)}
                     </div>
                 </article>
@@ -244,6 +240,14 @@ function setupPubEventHandlers() {
         });
     }
 
+    // "Reset Filters" button (rendered dynamically inside the container)
+    const container = document.getElementById('publications-container');
+    if (container) {
+        container.addEventListener('click', function (e) {
+            if (e.target.closest('.pub-reset-btn')) resetPubFilters();
+        });
+    }
+
     // Search input
     const searchInput = document.getElementById('pub-search-input');
     if (searchInput) {
@@ -254,13 +258,10 @@ function setupPubEventHandlers() {
     }
 }
 
-window.addEventListener('dataLoaded', function () {
-    renderPublications();
-    setupPubEventHandlers();
-});
-
-// If data is already loaded before this script runs
-if (typeof publicationsData !== 'undefined' && publicationsData.length > 0) {
-    renderPublications();
+// 필터 이벤트는 페이지 로드 시 한 번만 연결하고, 데이터가 준비되면 목록을 그림
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPubEventHandlers);
+} else {
     setupPubEventHandlers();
 }
+onDataReady(renderPublications);

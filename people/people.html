@@ -7,7 +7,7 @@
     <title>People - CBNU DxH Research Group</title>
     <meta name="description"
         content="Faculty, researchers, and students of CBNU DxH Research Group (Data Mining & HCI).">
-    <link rel="stylesheet" href="../styles.css?v=20260904v1">
+    <link rel="stylesheet" href="../styles.css?v=20261113v1">
     <!-- Google Material Symbols -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
@@ -143,31 +143,9 @@
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <script src="../components.js?v=20260826v11"></script>
-    <script src="../script.js?v=20260826v11"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const tabs = document.querySelectorAll('.people-tabs .tab-btn');
-            const sections = document.querySelectorAll('.people-section');
-
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-
-                    const target = tab.getAttribute('data-target');
-
-                    sections.forEach(sec => {
-                        if (target === 'all' || sec.id === target) {
-                            sec.style.display = 'block';
-                        } else {
-                            sec.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+    <script src="../components.js?v=20261113v1"></script>
+    <script src="../script.js?v=20261113v1"></script>
+    <script src="../js/people.js?v=20261113v1"></script>
 </body>
 
 </html>

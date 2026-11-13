@@ -1,28 +1,39 @@
 // ==========================================================================
-// CBNU Research Group - Header & Footer (for subpages)
+// CBNU Research Group - Shared Header & Footer (모든 페이지 공통)
+// 경로 접두사는 이 스크립트를 불러온 경로(src)에서 자동으로 계산합니다.
+//   index.html          -> <script src="components.js">     -> ''
+//   about/about.html    -> <script src="../components.js">  -> '../'
 // ==========================================================================
 
-function loadHeader() {
-    const currentPath = window.location.pathname;
+const COMPONENT_BASE = (function () {
+    const script = document.currentScript;
+    const src = script ? script.getAttribute('src') || '' : '';
+    return src.replace(/components\.js.*$/, '');
+})();
 
-    const isAbout = currentPath.includes('/about/');
-    const isPublications = currentPath.includes('/publications/');
-    const isPeople = currentPath.includes('/people/');
-    const isNotice = currentPath.includes('/community/notice') || currentPath.includes('/community/notice-detail');
-    const isNews = currentPath.includes('/community/news') || currentPath.includes('/community/news-detail');
-    const isGallery = currentPath.includes('/community/gallery');
+function loadHeader() {
+    const base = COMPONENT_BASE;
+    const path = window.location.pathname;
+    const navItems = [
+        { href: 'about/about.html', label: 'About', match: '/about/' },
+        { href: 'people/people.html', label: 'People', match: '/people/' },
+        { href: 'publications/publications.html', label: 'Publications', match: '/publications/' },
+        { href: 'community/notice.html', label: 'News', match: '/community/notice' },
+        { href: 'community/events.html', label: 'Events', match: '/community/event' },
+        { href: 'community/gallery.html', label: 'Gallery', match: '/community/gallery' }
+    ];
 
     return `
     <header class="header">
         <div class="header-top">
             <div class="container">
-                <a href="../index.html" class="logo-section">
+                <a href="${base}index.html" class="logo-section">
                     <div class="project-logo">
                         <h1>CBNU DxH Research Group</h1>
                         <span class="subtitle">Data Mining &amp; Human-Computer Interaction</span>
                     </div>
                     <div class="university-logo">
-                        <img src="../assets/CBNU_logo.png" alt="충북대학교 로고">
+                        <img src="${base}assets/CBNU_logo.png" alt="충북대학교 로고">
                     </div>
                 </a>
             </div>
@@ -32,24 +43,10 @@ function loadHeader() {
         <nav class="main-nav">
             <div class="container">
                 <ul class="nav-menu">
-                    <li class="nav-item ${isAbout ? 'active' : ''}">
-                        <a href="../about/about.html">About</a>
-                    </li>
-                    <li class="nav-item ${isPeople ? 'active' : ''}">
-                        <a href="../people/people.html">People</a>
-                    </li>
-                    <li class="nav-item ${isPublications ? 'active' : ''}">
-                        <a href="../publications/publications.html">Publications</a>
-                    </li>
-                    <li class="nav-item ${isNotice ? 'active' : ''}">
-                        <a href="../community/notice.html">News</a>
-                    </li>
-                    <li class="nav-item ${isNews ? 'active' : ''}">
-                        <a href="../community/news.html">Events</a>
-                    </li>
-                    <li class="nav-item ${isGallery ? 'active' : ''}">
-                        <a href="../community/gallery.html">Gallery</a>
-                    </li>
+                    ${navItems.map(item => `
+                    <li class="nav-item ${path.includes(item.match) ? 'active' : ''}">
+                        <a href="${base}${item.href}">${item.label}</a>
+                    </li>`).join('')}
                 </ul>
             </div>
         </nav>
@@ -78,7 +75,7 @@ function loadFooter() {
     `;
 }
 
-function initComponentsSubpage() {
+function initComponents() {
     const headerPlaceholder = document.getElementById('header-placeholder');
     if (headerPlaceholder && !headerPlaceholder.hasChildNodes()) {
         headerPlaceholder.innerHTML = loadHeader();
@@ -91,8 +88,7 @@ function initComponentsSubpage() {
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initComponentsSubpage);
+    document.addEventListener('DOMContentLoaded', initComponents);
 } else {
-    initComponentsSubpage();
+    initComponents();
 }
-

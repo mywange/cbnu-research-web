@@ -2,98 +2,58 @@
 // CBNU Research Group - Data Loader
 // ==========================================================================
 
-// Helper function to fetch JSON with path fallbacks
-async function fetchJsonWithFallback(filename) {
-    const timestamp = new Date().getTime();
-    const isSubdir = window.location.pathname.includes('/community/') || 
-                     window.location.pathname.includes('/publications/') || 
-                     window.location.pathname.includes('/people/') || 
-                     window.location.pathname.includes('/about/') || 
-                     window.location.pathname.includes('/research/');
-    
-    const candidatePaths = [
-        isSubdir ? `../data/${filename}?t=${timestamp}` : `data/${filename}?t=${timestamp}`,
-        `./data/${filename}?t=${timestamp}`,
-        `../data/${filename}?t=${timestamp}`,
-        `data/${filename}?t=${timestamp}`
-    ];
+// 사이트 루트 기준 경로 접두사 ('' 또는 '../')
+const SITE_PREFIX = /\/(community|publications|people|about|research)\//.test(window.location.pathname) ? '../' : '';
 
-    for (const path of candidatePaths) {
-        try {
-            const response = await fetch(path);
-            if (response.ok) {
-                return await response.json();
-            }
-        } catch (e) {
-            // continue to next candidate
-        }
-    }
-    return [];
-}
-
-// News 데이터 로드
-async function loadNewsData() {
+// JSON 파일 로드. 실패하면 null 반환. (?t= 로 매번 최신 데이터를 받음)
+async function fetchJson(filename) {
     try {
-        const data = await fetchJsonWithFallback('news-data.json');
-        return Array.isArray(data) ? data : [];
-    } catch (error) {
-        console.error('News 데이터 로드 오류:', error);
-        return [];
+        const response = await fetch(`${SITE_PREFIX}data/${filename}?t=${Date.now()}`);
+        if (!response.ok) return null;
+        const data = await response.json();
+        return Array.isArray(data) ? data : null;
+    } catch (e) {
+        console.error(`${filename} 로드 오류:`, e);
+        return null;
     }
 }
 
-// Events 데이터 로드
-async function loadEventsData() {
-    try {
-        const data = await fetchJsonWithFallback('events-data.json');
-        return Array.isArray(data) ? data : [];
-    } catch (error) {
-        console.error('Events 데이터 로드 오류:', error);
-        return [];
-    }
-}
-
-// 갤러리 데이터 로드
-async function loadGalleryData() {
-    try {
-        const data = await fetchJsonWithFallback('gallery-data.json');
-        return Array.isArray(data) ? data : [];
-    } catch (error) {
-        console.error('갤러리 데이터 로드 오류:', error);
-        return [];
-    }
-}
-
-// Publications 데이터 로드
-async function loadPublicationsData() {
-    try {
-        const data = await fetchJsonWithFallback('publications-data.json');
-        return Array.isArray(data) ? data : [];
-    } catch (error) {
-        console.error('Publications 데이터 로드 오류:', error);
-        return [];
-    }
-}
-
-// 전역 변수
+// 전역 데이터
 let newsData = [];
 let eventsData = [];
 let galleryData = [];
 let publicationsData = [];
 
-// 데이터 초기화
-async function initializeData() {
-    newsData = await loadNewsData();
-    eventsData = await loadEventsData();
-    galleryData = await loadGalleryData();
-    publicationsData = await loadPublicationsData();
+// 로드 실패한 데이터셋 이름 기록 (예: dataLoadFailed.publications === true)
+window.dataLoadFailed = {};
+window.dataReady = false;
 
+async function initializeData() {
+    const [news, events, gallery, publications] = await Promise.all([
+        fetchJson('news-data.json'),
+        fetchJson('events-data.json'),
+        fetchJson('gallery-data.json'),
+        fetchJson('publications-data.json')
+    ]);
+
+    window.dataLoadFailed = {
+        news: news === null,
+        events: events === null,
+        gallery: gallery === null,
+        publications: publications === null
+    };
+
+    newsData = news || [];
+    eventsData = events || [];
+    galleryData = gallery || [];
+    publicationsData = publications || [];
+
+    window.dataReady = true;
     window.dispatchEvent(new CustomEvent('dataLoaded', {
         detail: { newsData, eventsData, galleryData, publicationsData }
     }));
 }
 
-// 페이지 로드 시 데이터 초기화
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeData);
 } else {

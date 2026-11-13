@@ -19,20 +19,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (target) {
                     e.preventDefault();
 
-                    // Close mobile menu if open
-                    const navMenu = document.querySelector('.nav-menu');
-                    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-                    if (navMenu && navMenu.classList.contains('active')) {
-                        navMenu.classList.remove('active');
-                        if (mobileMenuToggle) {
-                            mobileMenuToggle.classList.remove('active');
-                            const spans = mobileMenuToggle.querySelectorAll('span');
-                            spans[0].style.transform = 'none';
-                            spans[1].style.opacity = '1';
-                            spans[2].style.transform = 'none';
-                        }
-                    }
-
                     // Smooth scroll to target
                     const headerOffset = 80;
                     const elementPosition = target.getBoundingClientRect().top;
@@ -70,30 +56,6 @@ document.addEventListener('DOMContentLoaded', function() {
             observer.observe(el);
         });
     }
-
-    // Handle window resize to reset mobile menu on desktop width
-    let resizeTimer;
-    window.addEventListener('resize', function() {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function() {
-            if (window.innerWidth > 768) {
-                const navMenu = document.querySelector('.nav-menu');
-                const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-                if (navMenu) {
-                    navMenu.classList.remove('active');
-                }
-                if (mobileMenuToggle) {
-                    mobileMenuToggle.classList.remove('active');
-                    const spans = mobileMenuToggle.querySelectorAll('span');
-                    if (spans.length >= 3) {
-                        spans[0].style.transform = 'none';
-                        spans[1].style.opacity = '1';
-                        spans[2].style.transform = 'none';
-                    }
-                }
-            }
-        }, 200);
-    });
 });
 
 // Utility: Throttle
