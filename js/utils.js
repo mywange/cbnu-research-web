@@ -15,7 +15,6 @@ const LAB_MEMBERS = [
     'Sujin Yoon',
     'Minhyeok Kim',
     'Dong Hyeon Lee',
-    'Dayun Jeong',
     'Siwang Seo',
     'Dong Wook Lee'
 ];
