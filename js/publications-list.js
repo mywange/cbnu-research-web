@@ -167,9 +167,6 @@ function renderPublications() {
             const awardBadge = item.award ? `<span class="pub-badge award-badge">🏅 ${escapeHTML(item.award)}</span>` : '';
             const rankBadge = item.rank ? `<span class="pub-badge rank-badge">⭐ ${escapeHTML(item.rank)}</span>` : '';
             const labBadge = labName ? `<span class="pub-badge ${labClass}">${escapeHTML(labName)}</span>` : '';
-            
-            const isDomestic = String(item.scope || '').toLowerCase() === 'domestic' || String(item.category || '').toLowerCase() === 'domestic';
-            const scopeBadge = isDomestic ? `<span class="pub-badge badge-domestic">Domestic</span>` : '';
 
             html += `
                 <article class="pub-entry" data-category="${escapeHTML(item.category)}" data-scope="${escapeHTML(item.scope)}" data-lab="${escapeHTML(item.lab)}">
@@ -181,7 +178,6 @@ function renderPublications() {
                             ${awardBadge}
                             ${rankBadge}
                             ${labBadge}
-                            ${scopeBadge}
                         </div>
                         <p class="pub-authors">${formatAuthors(item.authors)}</p>
                         <p class="pub-venue">${escapeHTML(item.venue)}</p>
