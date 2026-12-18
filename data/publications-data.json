@@ -1,5 +1,39 @@
 [
   {
+    "id": 86,
+    "title": "[86] Between Public and Confidential: A Movie Plot Corpus for Information Leakage Detection",
+    "authors": "Seungjun Park, Dong Wook Lee, Won-Seok Hwang, David Y. Kang",
+    "venue": "IEEE BigComp 2027",
+    "year": 2027,
+    "category": "conf",
+    "scope": "intl",
+    "lab": "DM",
+    "links": {}
+  },
+  {
+    "id": 85,
+    "title": "[85] Performance Comparison of Open-Weight Large Language Models for Korean Semantic Textual Similarity",
+    "authors": "Won-Seok Hwang, David Y. Kang, Byung Gil Min",
+    "venue": "한국정보과학회 한국소프트웨어종합학술대회 (KSC 2026)",
+    "year": 2026,
+    "category": "conf",
+    "scope": "domestic",
+    "lab": "DM",
+    "links": {}
+  },
+  {
+    "id": 84,
+    "title": "[84] FinCat: A Gamified Multi-Agent Debate System for Financial Literacy Education",
+    "authors": "Dayun Jeong*, Dong Hyeon Lee*, Yoonseon Choi, David Y. Kang†, Bogoan Kim† (*equal contribution, †co-corresponding)",
+    "venue": "한국지능시스템학회논문지 (JKIIS, 2026.10)",
+    "year": 2026,
+    "category": "journal",
+    "scope": "domestic",
+    "lab": "Joint (HAI & DM)",
+    "rank": "KCI",
+    "links": {}
+  },
+  {
     "id": 83,
     "title": "[83] PRISM: Reliable LLM Knowledge Distillation from Graph-Context Perspectives for Text-Attributed Graph Learning",
     "authors": "Junghyun Kim, Sobin Jung, David Y. Kang, Sang-Wook Kim",
@@ -75,7 +109,7 @@
   {
     "id": 77,
     "title": "[77] An Empirical Study on the Ability of Large Language Models to Understand the Topology of Real-World Social Networks",
-    "authors": "Hojin Kim, Sujin Yoon, Bogoan Kim, David Y. Kang",
+    "authors": "Hojin Kim, Sujin Yoon, Bogoan Kim†, David Y. Kang† (†co-corresponding)",
     "venue": "한국지능시스템학회논문지 (JKIIS, 2026.07)",
     "year": 2026,
     "category": "journal",
