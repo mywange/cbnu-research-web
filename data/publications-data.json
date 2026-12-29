@@ -1,5 +1,17 @@
 [
   {
+    "id": 87,
+    "title": "[87] GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness",
+    "authors": "Myungjin Kim, Changu Lee, Jonghyeon Noh, Kyungsik Han, Bogoan Kim",
+    "venue": "ACM CHI 2027",
+    "year": 2027,
+    "category": "conf",
+    "scope": "intl",
+    "lab": "HAI",
+    "rank": "BKCSA 4",
+    "links": {}
+  },
+  {
     "id": 86,
     "title": "[86] Between Public and Confidential: A Movie Plot Corpus for Information Leakage Detection",
     "authors": "Seungjun Park, Dong Wook Lee, Won-Seok Hwang, David Y. Kang",
