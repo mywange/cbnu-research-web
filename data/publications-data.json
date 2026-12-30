@@ -1,7 +1,29 @@
 [
   {
-    "id": 87,
-    "title": "[87] GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness",
+    "id": 91,
+    "title": "[91] Does Persona Matter? Kinematic Analysis of LLM-Driven Avatar Behavior Under Varying Persona Information",
+    "authors": "Changu Lee, Siwang Seo, Bogoan Kim",
+    "venue": "한국HCI학회 학술대회 (HCI Korea 2027)",
+    "year": 2027,
+    "category": "conf",
+    "scope": "domestic",
+    "lab": "HAI",
+    "links": {}
+  },
+  {
+    "id": 90,
+    "title": "[90] An LLM-Based Coding Tutor that Adapts Cognitive Friction to Learner Understanding",
+    "authors": "Dong Hyeon Lee, Bogoan Kim",
+    "venue": "한국HCI학회 학술대회 (HCI Korea 2027)",
+    "year": 2027,
+    "category": "conf",
+    "scope": "domestic",
+    "lab": "HAI",
+    "links": {}
+  },
+  {
+    "id": 89,
+    "title": "[89] GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness",
     "authors": "Myungjin Kim, Changu Lee, Jonghyeon Noh, Kyungsik Han, Bogoan Kim",
     "venue": "ACM CHI 2027",
     "year": 2027,
@@ -9,6 +31,30 @@
     "scope": "intl",
     "lab": "HAI",
     "rank": "BKCSA 4",
+    "links": {}
+  },
+  {
+    "id": 88,
+    "title": "[88] VRS-LLM: Personalized Prediction of Virtual Reality Sickness Using Large Language Models Based on Multimodal Time-Series Data",
+    "authors": "Yoonseon Choi, Dayoung Jeong, Bogoan Kim, Kyungsik Han",
+    "venue": "Springer Virtual Reality (2026.12)",
+    "year": 2026,
+    "category": "journal",
+    "scope": "intl",
+    "lab": "HAI",
+    "rank": "SCIE",
+    "links": {}
+  },
+  {
+    "id": 87,
+    "title": "[87] Gamified Digital Health Interventions for Physical Activity and Sedentary Behavior Changes in Individuals with Autism Spectrum Disorder: A Scoping Review",
+    "authors": "L McNulty, Bogoan Kim, A Bodde, M Mauriello, G Dominick, A Bhat, S Katz, D Lee",
+    "venue": "Games for Health Journal (2026.11)",
+    "year": 2026,
+    "category": "journal",
+    "scope": "intl",
+    "lab": "HAI",
+    "rank": "SSCI",
     "links": {}
   },
   {
@@ -36,7 +82,7 @@
   {
     "id": 84,
     "title": "[84] FinCat: A Gamified Multi-Agent Debate System for Financial Literacy Education",
-    "authors": "Dayun Jeong*, Dong Hyeon Lee*, Yoonseon Choi, David Y. Kang†, Bogoan Kim† (*equal contribution, †co-corresponding)",
+    "authors": "Dayun Jeong*, Dong Hyeon Lee*, Yoonseon Choi, David Y. Kang, Bogoan Kim (*equal contribution)",
     "venue": "한국지능시스템학회논문지 (JKIIS, 2026.10)",
     "year": 2026,
     "category": "journal",
@@ -84,7 +130,7 @@
   {
     "id": 80,
     "title": "[80] (Poster) CLEAR: Channel- and Domain-Aware Adaptive Receiver Selection in MIMO System Using a Large Language Model",
-    "authors": "Ji Yun Seo, Bogoan Kim, Dongkyu Sim († co-corresponding)",
+    "authors": "Ji Yun Seo, Bogoan Kim, Dongkyu Sim",
     "venue": "ACM UbiComp 2026",
     "year": 2026,
     "category": "conf",
@@ -121,7 +167,7 @@
   {
     "id": 77,
     "title": "[77] An Empirical Study on the Ability of Large Language Models to Understand the Topology of Real-World Social Networks",
-    "authors": "Hojin Kim, Sujin Yoon, Bogoan Kim†, David Y. Kang† (†co-corresponding)",
+    "authors": "Hojin Kim, Sujin Yoon, Bogoan Kim, David Y. Kang",
     "venue": "한국지능시스템학회논문지 (JKIIS, 2026.07)",
     "year": 2026,
     "category": "journal",
